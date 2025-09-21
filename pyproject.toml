@@ -1,0 +1,18 @@
+[project]
+name = "bluesky-slack-liveblogger"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "atproto>=0.0.62",
+    "pyvips[binary]>=3.0.0",
+    "redis[hiredis]>=6.4.0",
+    "requests>=2.32.5",
+    "slack-bolt>=1.25.0",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.9.0",
+]

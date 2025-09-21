@@ -1,0 +1,15 @@
+[[tools.python]]
+version = "3.13.7"
+backend = "core:python"
+
+[[tools.redis]]
+version = "8.2.1"
+backend = "asdf:redis"
+
+[[tools.redis-cli]]
+version = "8.2.1"
+backend = "asdf:redis-cli"
+
+[[tools.uv]]
+version = "0.8.19"
+backend = "aqua:astral-sh/uv"
