@@ -55,7 +55,7 @@ redis = Redis()
 def safe_cast[T](typ: type[T], val: Any) -> T:
     if not isinstance(val, typ):
         raise TypeError(f"Safe cast failed for {typ}: {val}")
-    return cast(typ, val)  # pyright: ignore[reportInvalidTypeForm]
+    return cast(typ, val)  # ty:ignore[invalid-type-form]
 
 
 def handle_message(message: dict[str, object]):
@@ -90,7 +90,7 @@ def handle_message(message: dict[str, object]):
             user_info = pickle.loads(safe_cast(bytes, user_info))
         else:
             user_info = slack_app.client.users_info(user=user_id)["user"]
-            redis.hset(RKEYS.users_cache, user_info["id"], pickle.dumps(user_info))
+            redis.hset(RKEYS.users_cache, user_info["id"], pickle.dumps(user_info))  # ty:ignore[invalid-argument-type] - bytes are OK
         name = user_info["real_name"].split(" ")[0]  # FIXME: BAAD
 
         embed = None
@@ -155,7 +155,7 @@ def handle_message(message: dict[str, object]):
                         "user"
                     ]
                     redis.hset(
-                        RKEYS.users_cache, mentioned_uid, pickle.dumps(mentioned_info)
+                        RKEYS.users_cache, mentioned_uid, pickle.dumps(mentioned_info)  # ty:ignore[invalid-argument-type] - bytes are OK
                     )
                 assert mentioned_info is not None
                 return "@" + mentioned_info["real_name"].split(" ")[0]
@@ -202,7 +202,7 @@ def setup(ack, say, command):
                 say(INTRO)
             else:
                 raise
-        slack_app.event("message", matchers=[lambda msg: msg["channel"] == chan])(
+        slack_app.event("message", matchers=[lambda msg: msg.get("channel") == chan])(
             handle_message
         )
     elif request == "stop":
